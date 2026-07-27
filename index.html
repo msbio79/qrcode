@@ -1,16 +1,19 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>QR Craft - 프리미엄 QR 코드 생성기 & 스캐너</title>
+  <title>QR Generator - 충국쌤 QR 코드 생성기 & 스캐너</title>
   <meta name="description" content="커스텀 디자인, 다양한 이모지/로고, 고화질 다운로드(PNG, SVG, JPEG)를 지원하는 프리미엄 QR 코드 생성 및 스캔 서비스">
-  
+
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-  
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap"
+    rel="stylesheet">
+
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
@@ -21,6 +24,7 @@
   <script src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 </head>
+
 <body class="dark-theme">
   <!-- Background Ambient Lights -->
   <div class="ambient-light light-1"></div>
@@ -34,11 +38,11 @@
           <i class="fa-solid fa-qrcode"></i>
         </div>
         <div class="logo-text">
-          <h1>QR Craft <span class="badge">PRO</span></h1>
-          <p>프리미엄 커스텀 QR 코드 생성기</p>
+          <h1>QR Generator <span class="badge">PRO</span></h1>
+          <p>충국쌤의 프리미엄 커스텀 QR 코드 생성기</p>
         </div>
       </div>
-      
+
       <div class="header-actions">
         <button id="historyBtn" class="btn btn-secondary btn-icon-text" title="생성 기록">
           <i class="fa-solid fa-clock-rotate-left"></i>
@@ -69,14 +73,14 @@
 
   <!-- Main Container -->
   <main class="main-container">
-    
+
     <!-- TAB 1: SINGLE QR GENERATOR -->
     <section id="tab-generator" class="tab-content active">
       <div class="generator-grid">
-        
+
         <!-- Left Column: Controls & Customization -->
         <div class="control-panel glass-panel">
-          
+
           <!-- Content Type Selector -->
           <div class="section-title">
             <i class="fa-solid fa-heading"></i> 1. 데이터 유형 선택
@@ -107,7 +111,7 @@
 
           <!-- Dynamic Input Forms -->
           <div class="input-form-container">
-            
+
             <!-- URL Form -->
             <div id="form-url" class="input-form active">
               <div class="form-group">
@@ -242,7 +246,7 @@
 
           <!-- Accordion Customizations -->
           <div class="custom-accordion">
-            
+
             <!-- 2. Style & Pattern -->
             <details class="accordion-item" open>
               <summary class="accordion-header">
@@ -250,7 +254,7 @@
                 <i class="fa-solid fa-chevron-down accordion-arrow"></i>
               </summary>
               <div class="accordion-body">
-                
+
                 <div class="form-group">
                   <label>패턴 (도트) 스타일</label>
                   <div class="style-grid" id="dotStylePicker">
@@ -309,7 +313,7 @@
                 <i class="fa-solid fa-chevron-down accordion-arrow"></i>
               </summary>
               <div class="accordion-body">
-                
+
                 <div class="form-group">
                   <label>색상 유형</label>
                   <div class="toggle-group" id="colorTypeToggle">
@@ -463,7 +467,8 @@
                 </div>
 
                 <div class="form-group">
-                  <label for="qrSize">출력 해상도: <span id="qrSizeVal">300</span>x<span id="qrSizeVal2">300</span> px</label>
+                  <label for="qrSize">출력 해상도: <span id="qrSizeVal">300</span>x<span id="qrSizeVal2">300</span>
+                    px</label>
                   <input type="range" id="qrSize" min="200" max="1200" step="50" value="300">
                 </div>
               </div>
@@ -483,7 +488,7 @@
             <div id="qrCanvasContainer" class="qr-container">
               <!-- QR Code dynamic target element -->
             </div>
-            
+
             <div class="qr-info-badge">
               <span id="qrInfoText"><i class="fa-solid fa-link"></i> URL QR 코드</span>
             </div>
@@ -534,7 +539,8 @@
           <div class="batch-input-col">
             <div class="form-group">
               <label for="batchInput">목록 입력 (한 줄에 1개씩)</label>
-              <textarea id="batchInput" rows="10" placeholder="https://google.com&#10;https://youtube.com&#10;https://naver.com&#10;안녕하세요 QR 대량생선입니다"></textarea>
+              <textarea id="batchInput" rows="10"
+                placeholder="https://google.com&#10;https://youtube.com&#10;https://naver.com&#10;안녕하세요 QR 대량생선입니다"></textarea>
             </div>
             <button id="generateBatchBtn" class="btn btn-primary w-100">
               <i class="fa-solid fa-bolt"></i> 대량 생성 실행
@@ -582,7 +588,7 @@
 
           <div class="scanner-result-card">
             <h3><i class="fa-solid fa-magnifying-glass"></i> 디코딩 결과</h3>
-            
+
             <div id="scanResultEmpty" class="scan-result-empty">
               <i class="fa-solid fa-barcode-read"></i>
               <p>스캔할 이미지 파일을 업로드하면 결과가 여기에 표시됩니다.</p>
@@ -642,4 +648,5 @@
   <!-- App Script -->
   <script src="app.js"></script>
 </body>
+
 </html>
